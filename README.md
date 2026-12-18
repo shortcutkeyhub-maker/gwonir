@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36532791/README.md)
 # 궈니르어
 
 파이썬과 1:1로 대응하는 한국어 프로그래밍 언어예요. `.gu` 파일에 궈니르어로 코드를 쓰면, 실행기가 파이썬으로 바꿔서 실행해요. 줄 번호가 그대로라서 오류도 궈니르어 코드의 줄로 알려줘요.
@@ -94,4 +93,8 @@ sudo apt install mingw-w64 nsis
 sh build/build.sh        # → build/gwonir-1.0-setup.exe
 ```
 
-포함되는 파이썬 런타임은 conda-forge 배포판이며 PSF 라이선스를 따릅니다.
+## 라이선스
+
+[MIT](LICENSE). 누구나 자유롭게 쓰고, 고치고, 배포할 수 있어요.
+
+설치 파일에 함께 들어가는 파이썬 런타임은 conda-forge 배포판이며 PSF 라이선스를 따릅니다.
