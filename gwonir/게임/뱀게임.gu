@@ -1,0 +1,78 @@
+권일아 시작해
+# 뱀 게임: 방향키로 움직여 사과를 먹어요. 벽이나 몸에 부딪히면 끝!
+권일아 가져와 tkinter 별명 tk
+권일아 가져와 random
+
+칸, 가로, 세로 = 24, 25, 20
+
+권일아 설계해 뱀게임:
+    권일아 정의해 __init__(self, 창):
+        self.창 = 창
+        창.title("궈니르어 뱀 게임")
+        창.resizable(거짓, 거짓)
+        self.판 = tk.Canvas(창, width=칸 * 가로, height=칸 * 세로 + 36, bg="#101418", highlightthickness=0)
+        self.판.pack()
+        방향들 = {"Up": (0, -1), "Down": (0, 1), "Left": (-1, 0), "Right": (1, 0)}
+        권일아 하나씩해 키, 방향 안에 방향들.items():
+            창.bind(f"<{키}>", 권일아 간단히 e, d=방향: self.돌기(d))
+        창.bind("<space>", 권일아 간단히 e: self.새판() 권일아 판단해 아닌 self.살아있음 권일아 아니면 없음)
+        self.최고 = 0
+        self.새판()
+        self.한걸음()
+
+    권일아 정의해 새판(self):
+        self.몸 = [(5, 10), (4, 10), (3, 10)]
+        self.방향 = (1, 0)
+        self.다음방향 = (1, 0)
+        self.점수 = 0
+        self.속도 = 130
+        self.살아있음 = 참
+        self.사과놓기()
+
+    권일아 정의해 사과놓기(self):
+        빈칸 = [(x, y) 권일아 하나씩해 x 안에 권일아 범위만들어(가로) 권일아 하나씩해 y 안에 권일아 범위만들어(세로) 권일아 판단해 (x, y) 아닌 안에 self.몸]
+        self.사과 = random.choice(빈칸)
+
+    권일아 정의해 돌기(self, d):
+        # 바로 반대 방향으로는 못 돌아요
+        권일아 판단해 (d[0] + self.방향[0], d[1] + self.방향[1]) != (0, 0):
+            self.다음방향 = d
+
+    권일아 정의해 한걸음(self):
+        권일아 판단해 self.살아있음:
+            self.방향 = self.다음방향
+            머리 = (self.몸[0][0] + self.방향[0], self.몸[0][1] + self.방향[1])
+            벽 = 아닌 (0 <= 머리[0] < 가로 그리고 0 <= 머리[1] < 세로)
+            권일아 판단해 벽 또는 머리 안에 self.몸[:-1]:
+                self.살아있음 = 거짓
+                self.최고 = 권일아 최댓값구해(self.최고, self.점수)
+            권일아 아니면:
+                self.몸.insert(0, 머리)
+                권일아 판단해 머리 == self.사과:
+                    self.점수 += 1
+                    self.속도 = 권일아 최댓값구해(60, self.속도 - 3)
+                    self.사과놓기()
+                권일아 아니면:
+                    self.몸.pop()
+        self.그리기()
+        self.창.after(self.속도, self.한걸음)
+
+    권일아 정의해 그리기(self):
+        판 = self.판
+        판.delete("all")
+        판.create_text(12, 18, anchor="w", fill="#ecf0f1", font=("Malgun Gothic", 12, "bold"),
+                      text=f"점수 {self.점수}    최고 {self.최고}")
+        y0 = 36
+        x, y = self.사과
+        판.create_oval(x * 칸 + 3, y0 + y * 칸 + 3, x * 칸 + 칸 - 3, y0 + y * 칸 + 칸 - 3, fill="#e74c3c", outline="")
+        권일아 하나씩해 i, (x, y) 안에 권일아 번호붙여(self.몸):
+            색 = "#2ecc71" 권일아 판단해 i 권일아 아니면 "#a3f7bf"
+            판.create_rectangle(x * 칸 + 1, y0 + y * 칸 + 1, x * 칸 + 칸 - 1, y0 + y * 칸 + 칸 - 1, fill=색, outline="")
+        권일아 판단해 아닌 self.살아있음:
+            판.create_text(칸 * 가로 / 2, y0 + 칸 * 세로 / 2, fill="white", font=("Malgun Gothic", 18, "bold"),
+                          text=f"게임 오버! 점수 {self.점수}\n스페이스로 다시 하기", justify="center")
+
+창 = tk.Tk()
+게임 = 뱀게임(창)
+창.mainloop()
+권일아 끝내
